@@ -132,6 +132,11 @@ x-amz-cf-id: Z8yDLZp_PurLcfGUo4rUz8b01Aem2TS7J02u_46D2u81-Avdyk1utQ==
 <!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
-- 片付けの状況：済 / 後で行う（予定の時期：　　）
-- `terraform destroy` の最後の行：
+- 片付けの状況：済
+- `terraform destroy` の最後の行：Destroy complete! Resources: 36 destroyed.
 - state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+  state に管理中のリソースはありません。
+  削除するには、バケット名を入力してください: simplechat-tfstate-643720661590-us-east-1
+  Versions: 20 件を削除しました。
+  DeleteMarkers: 12 件を削除しました。
+  バケット simplechat-tfstate-643720661590-us-east-1 を削除しました。
