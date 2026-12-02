@@ -191,6 +191,7 @@ def lambda_handler(event, context):
         # invoke_model用のリクエストペイロード
         request_payload = {
             "messages": bedrock_messages,
+            "system": [{"text": "日本語で、専門用語を避け、3文以内で答えてください。"}],
             "inferenceConfig": {
                 "maxTokens": 512,
                 "stopSequences": [],
