@@ -62,10 +62,42 @@ x-amz-cf-id: Z8yDLZp_PurLcfGUo4rUz8b01Aem2TS7J02u_46D2u81-Avdyk1utQ==
 
 <!-- 実装まで進んだら書きます。 -->
 
-- 変更したところと理由：
+- 変更したところと理由：simplechat/lambda/index.pyのrequest_payload に、"system": [{"text": "日本語で、専門用語を避け、3文以内で答えてください。"}]を追加した。
 - plan の差分（最後の行と、変わるリソース）：
-- 変更の前後の結果（同じ質問での違い）：
+  aws_lambda_function.chat will be updated in-place
+  ~ resource "aws_lambda_function" "chat" {
+        id                             = "simplechat-chat"
+      ~ last_modified                  = "2026-12-02T08:24:55.000+0000" -> (known after apply)
+      ~ source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM=" -> "E50w3DjWtxK4oChhhbd5jJxgsM4Tri/H8TCaDKYf35s="
+        tags                           = {}
+    }
+  Plan: 0 to add, 1 to change, 0 to destroy.
+- 変更の前後の結果（同じ質問での違い）：質問：LoRA とQLoRAの違いは？
+　* 変更前の回答：LoRA（Low-Rank Adaptation）と QLoRA（Quality Low-Rank Adaptation）は、大規模言語モデルの微調整（fine-tuning）に使用される技術です。これらは特にパラメータの効率的な更新とメモリ使用量の削減に焦点を当てています。主な違いは以下に要約されています：
+    1. **アプローチの違い**:
+       **LoRA**: 低ランク行列近似（low-rank matrix decomposition）を使用して、モデルの重みを効率的に更新します。これは、モデルの重み行列を低ランクの行列の積として近似することで、パラメータ数の増加を抑えます。
+       **QLoRA**: LoRAの考え方をさらに発展させ、低ランク行列の近似だけでなく、特定のレイヤーの重み更新に制約を加えることで、モデルの品質を向上させます。
+    2. **実装の違い**:
+       **LoRA**: 重みの更新を低ランク行列の形式で行うことで、パラメータ数を大幅に削減します。これにより、大規模モデルの微調整がより効率的かつメモリ使用量の少ない環境で実行できます。
+       **QLoRA**: LoRAの枠組みに加え、特定のレイヤーや特定の条件下で重みの更新を行うことで、モデルの性能と品質をさらに向上させます。具体的には、特定の層のみを低ランク近似に含めることで、パフォーマンスと効率のバランスを取ることができます。
+       **パフォーマンスと効率性**:
+       **LoRA**: 低ランク行列近似により、モデルの微調整が効率的になり、多くの場合、パラメータ数の増加を抑えつつ性能を維持できます。
+       **QLoRA**: LoRAよりも高度な制約を設けることで、さらに高い性能と効率性を実現します。特定の層や条件下での重みの更新を制御することで、モデルの品質を向上させます。
+       **主な利点**:
+       **LoRA**: メモリ使用量の削減、パラメータ数の増加抑制、効率的な微調整。
+       **QLoRA**: さらに高いモデル性能
+ *変更後回答：LoRAは学習済みの言語モデルを調整する技術で、QLoRAはより効率的に調整するように改良したものです。LoRAは変更が簡単ですが、QLoRAはさらに少ない計算量で済みます。QLoRAはLoRAの改良版です。
+
 - 戻し方と、戻した結果：
+  * 戻し方：simplechat/lambda/index.pyの変更箇所を基に戻した後に、以下のコマンドを実行した。
+  BASH
+  export AWS_PROFILE=lecture-practical-ai-engineering
+　cd /workspaces/lecture-ai-engineering-2026/simplechat/terraform
+　terraform plan -out=day7.tfplan
+　次に
+  BASH
+  terraform apply day7.tfplan
+  * 戻した結果：同じ質問をすると、変更前と同じ回答をした。
 
 ### 発展1 の記録
 
